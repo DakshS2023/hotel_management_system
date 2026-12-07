@@ -178,6 +178,9 @@ def create_booking(email, room_number, check_in, check_out):
     with engine.begin() as conn:
         guest_row = conn.execute(guest_stmt).fetchone()
         room_row = conn.execute(room_stmt).fetchone()
+    with engine.begin() as conn:
+        guest_row = conn.execute(guest_stmt).fetchone()
+        room_row = conn.execute(room_stmt).fetchone()
 
         if not guest_row:
             print("Guest does not exist.")
@@ -194,6 +197,7 @@ def create_booking(email, room_number, check_in, check_out):
             print("Invalid booking dates.")
             return
 
+        total_amount = total_days * room_row.price_per_night
         total_amount = total_days * room_row.price_per_night
 
         booking_stmt = booking.insert().values(
@@ -214,6 +218,8 @@ def create_booking(email, room_number, check_in, check_out):
 
         print("Booking created successfully.")
         print(f"Total Amount: ${total_amount}")
+        print("Booking created successfully.")
+        print(f"Total Amount: ${total_amount}")
 
 
 def cancel_booking(email, room_number):
@@ -227,11 +233,15 @@ def cancel_booking(email, room_number):
         if result.rowcount == 0:
             print("Booking not found")
             return
+        if result.rowcount == 0:
+            print("Booking not found")
+            return
 
         conn.execute(
             room.update().where(room.c.room_number == room_number).values(status=True)
         )
 
+        print("Booking cancelled")
         print("Booking cancelled")
 
 
@@ -246,7 +256,11 @@ def check_in(email, room_number):
         if not b:
             print("Booking not found")
             return
+        if not b:
+            print("Booking not found")
+            return
 
+        print("Guest checked in")
         print("Guest checked in")
 
 
@@ -261,11 +275,15 @@ def check_out(email, room_number):
         if not b:
             print("Booking not found")
             return
+        if not b:
+            print("Booking not found")
+            return
 
         conn.execute(
             room.update().where(room.c.room_number == room_number).values(status=True)
         )
 
+        print("Guest checked out")
         print("Guest checked out")
 
 
@@ -312,6 +330,10 @@ def main_menu():
         else:
             print("YouPutItWrongError: Invalid command")
 
+
+# =========================
+# GUEST MENU
+# =========================
 
 def guest_menu():
     while True:
@@ -360,6 +382,10 @@ def guest_menu():
             print("YouPutItWrongError: Invalid command")
 
 
+# =========================
+# ROOM MENU
+# =========================
+
 def room_menu():
     while True:
         c = questionary.select(
@@ -397,6 +423,10 @@ def room_menu():
         else:
             print("YouPutItWrongError: Invalid command")
 
+
+# =========================
+# BOOKING MENU
+# =========================
 
 def booking_menu():
     while True:
@@ -492,5 +522,8 @@ def show_all_booking():
     console = Console()
     console.print(table)
 
+# =========================
+# START PROGRAM
+# =========================
 
 login()
