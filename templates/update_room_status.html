@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Update Room Status{% endblock %}
+{% block content %}
+<h2>Update Room Status</h2>
+<form action="/room/update" method="post">
+    <label for="room_number">Room number:</label>
+    <input type="number" id="room_number" name="room_number" min="1" step="1" required>
+    <br><br>
+    <label for="status">Status:</label>
+    <select id="status" name="status" required>
+        <option value="1">Available</option>
+        <option value="0">Unavailable</option>
+    </select>
+    <br><br>
+    <button type="submit">Update Status</button>
+</form>
+<p><a href="/room">Back</a></p>
+{% endblock %}

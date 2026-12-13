@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f5f9; color: #1e293b; font: 16px/1.6 Arial, sans-serif; }
+header { background: #142b49; color: white; padding: 20px max(5%, calc((100% - 1100px)/2)); }
+h1 { font-size: 24px; margin: 0 0 12px; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+nav a { color: #e2e8f0; }
+nav form { margin: 0 0 0 auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
+main { width: min(92%, 1100px); margin: 32px auto; padding: clamp(18px, 4vw, 36px); background: white; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 4px 20px #142b490b; overflow-x: auto; }
+main.login { max-width: 460px; }
+h2 { margin: 0 0 24px; color: #142b49; font-size: 26px; }
+a { color: #245ca6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+main form { max-width: 540px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+input:not([type=checkbox]):not([type=radio]), select { display: block; width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; color: inherit; font: inherit; margin-bottom: 18px; }
+form br { display: none; }
+input:focus, select:focus { outline: 2px solid #6599dc; outline-offset: 2px; }
+button, input[type=submit] { border: 0; border-radius: 6px; background: #245ca6; color: white; padding: 10px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover, input[type=submit]:hover { background: #17447e; }
+nav button { background: #ffffff20; }
+main.login button { width: 100%; }
+main form[action$="/delete"] button, main form[action$="/cancel"] button { background: #b42318; }
+main ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; }
+main li a { display: block; padding: 18px; background: #f8fafc; border: 1px solid #dbe4ef; border-radius: 8px; font-weight: 600; }
+main li a:hover { background: #e8f0fc; }
+table { width: 100%; border-collapse: collapse; border: 0; margin: 18px 0; font-size: 14px; }
+th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; overflow-wrap: anywhere; }
+th { background: #142b49; color: white; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+[role=alert] { background: #fff1f2; color: #9f1239; padding: 12px; border-radius: 6px; }
+.flash { background: #eff6ff; padding: 12px; border-radius: 6px; }
+@media(max-width: 600px) { main { margin: 18px auto; } h1 { font-size: 20px; } th,td { padding: 8px; } nav form { margin-left: 0; } }

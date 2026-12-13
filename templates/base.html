@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hotel Management{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+    <h1>Hotel Management System</h1>
+    {% if session.get('role') %}
+    <nav>
+        {% if session.get('role') == 'manager' %}
+        <a href="/main_menu">Main Menu</a> |
+        {% endif %}
+        <a href="/booking">Booking Menu</a>
+        <form action="/logout" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+    {% endif %}
+    </header>
+    <main class="{{ 'login' if request.path == '/login' else '' }}">
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    {% for message in get_flashed_messages() %}
+        <p class="flash">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

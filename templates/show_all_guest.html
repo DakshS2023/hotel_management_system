@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Guest List{% endblock %}
+{% block content %}
+<h2>Guest List</h2>
+<table border="1">
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Contact</th><th>ID Proof</th></tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+        <tr><td>{{ row.name }}</td><td>{{ row.email }}</td><td>{{ row.contact }}</td><td>{{ 'Yes' if row.id_proof == 'True' else 'No' }}</td></tr>
+    {% else %}
+        <tr><td colspan="4">No records found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><a href="/guest">Back</a></p>
+{% endblock %}
